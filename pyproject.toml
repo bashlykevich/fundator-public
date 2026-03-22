@@ -1,0 +1,16 @@
+[project]
+name = "funda-scanner"
+version = "2.0.0"
+description = "Automated Funda apartment scanner with Claude analysis"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40",
+    "anthropic>=0.20",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+stealth = ["playwright-stealth>=1.0"]
+
+[project.scripts]
+funda-scan = "funda_scanner.cli:main"

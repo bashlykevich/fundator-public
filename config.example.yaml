@@ -1,0 +1,35 @@
+# Funda Scanner — User Configuration
+# Copy this file to config.yaml and edit to match your search.
+
+# Your Funda search URL (with filters applied)
+search_url: >-
+  https://www.funda.nl/zoeken/koop?
+  selected_area=[%22amsterdam%22]
+  &price=%22400000-680000%22
+  &object_type=[%22apartment%22]
+  &publication_date=%223%22
+  &availability=[%22available%22]
+  &floor_area=%2240-110%22
+  &bedrooms=%221-%22
+  &energy_label=[%22A%2B%2B%2B%2B%2B%22,%22A%2B%2B%2B%2B%22,%22A%2B%2B%2B%22,%22A%2B%2B%22,%22A%2B%22,%22A%22,%22B%22,%22C%22,%22D%22]
+  &sort=%22date_down%22
+
+# File containing your search criteria / instructions for Claude
+criteria_file: house_search_instructions.txt
+
+# Claude settings
+claude_model: claude-sonnet-4-20250514
+anthropic_api_key_env: ANTHROPIC_API_KEY   # name of the env var holding your key
+
+# Benchmark apartment (used for price/m² comparisons)
+benchmark:
+  name: Marcantilaan 380              # for display in reports
+  price_per_m2: 9041                   # sold price / size — your reference point
+
+# Scraping delays (seconds) — be polite to Funda
+min_delay: 2.0
+max_delay: 5.0
+
+# Passing listings tier split — bedrooms threshold
+# Listings with >= this many bedrooms go into "Tier 1", rest into "Tier 2"
+tier_split_bedrooms: 2
